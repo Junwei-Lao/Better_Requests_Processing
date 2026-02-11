@@ -222,16 +222,16 @@ bench: build
 # -------------------------
 # strace bench
 # -------------------------
-bench_strace: build
-	@mkdir -p results; \
-	set -e; \
-	SERVER_PID=""; \
-	cleanup() { \
-	  trap - EXIT INT TERM; \
-	  $(CLEANUP_SERVER); \
-	}; \
-	trap cleanup EXIT INT TERM; \
-	$(KILL_PORT); \
+#bench_strace: build
+#	@mkdir -p results; \
+#	set -e; \
+#	SERVER_PID=""; \
+#	cleanup() { \
+#	  trap - EXIT INT TERM; \
+#	  $(CLEANUP_SERVER); \
+#	}; \
+#	trap cleanup EXIT INT TERM; \
+#	$(KILL_PORT); \
 	echo "Starting strace server (see results/server.log)..."; \
 	strace -f -c -o results/strace_$(MODE)_$(BACKEND)_$(TRAFFIC).txt \
 	  $(SERVER) $(SERVER_FLAGS) > results/server.log 2>&1 & \
